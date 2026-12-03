@@ -1,6 +1,8 @@
 // 953261 Lab 3 — Part B warm-up five async bugs.   Run:  npm run warmup
 // Fix the FUNCTIONS. Do not change the helpers or the check(...) lines at the bottom.
 
+import { menu } from "../lab02/data/menu.js";
+
 // ---------- helpers (do not edit) ----------
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const MENU_TEXT = '[{"id":"D01","name":"Thai Iced Tea","price":45},{"id":"F01","name":"Khao Soi","price":70},{"id":"S01","name":"Mango Sticky Rice","price":80}]';
@@ -18,34 +20,50 @@ async function brew(drink) {
 
 // ---------- Bug 1: JSON is text ----------
 function countItems(text) {
-  return text.length;
+  const number = JSON.parse(text);
+  return number.length;
 }
 
 // ---------- Bug 2: a Promise is not the value ----------
 async function getPrice(id) {
-  const item = findItemSlow(id);
+  const item = await findItemSlow(id);
   return item.price;
 }
 
 // ---------- Bug 3: .then without return (Q6 again) ----------
 function drinkName(drink) {
   return brew(drink).then((order) => {
-    order.drink.toUpperCase();
+    return order.drink.toUpperCase();
   });
 }
 
 // ---------- Bug 4: no plan for errors ----------
 async function safeBrew(drink) {
-  const order = await brew(drink);
+  try{
+  const order = await brew(`drink`);
   return `${order.drink} is ready`;
+}
+
+catch(err){
+  return `Sorry ,${order.drink} is not available`;
+}
+
 }
 
 // ---------- Bug 5: one at a time ----------
 async function brewAll(drinks) {
-  const orders = [];
-  for (const drink of drinks) {
-    orders.push(await brew(drink));
-  }
+
+  const orders = await Promise.all(
+    drinks.map((d) => brew(d))
+  )
+
+  // const [shop, menu] = await Promise.all([
+  //   getJSON("/api/shop"),
+  //   getJSON("/api/menu"),
+  // ]);
+  // for (const drink of drinks) {
+  //   orders.push(await brew(drink));
+  // }
   return orders;
 }
 
