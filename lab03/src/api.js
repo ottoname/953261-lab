@@ -8,6 +8,14 @@
 //   Hint: two awaits. res.ok is false for 404 and 500.
 export async function getJSON(url) {
   // TODO Task 1
+
+  const res = await fetch(url);
+    if (!res.ok) {
+    throw new Error(`HTTP ${res.status}`);
+    }
+  return res.json();
+
+
 }
 
 // Task 2 — all menu items: GET /api/menu
