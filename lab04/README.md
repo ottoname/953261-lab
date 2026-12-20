@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Name** | _your full name_ |
-| **Nickname** | _your nickname_ |
-| **Student ID** | _6xxxxxxxx_ |
+| **Name** | Nachon inthachan |
+| **Nickname** | Toh |
+| **Student ID** | 692115012 |
 | **Section** | 701 |
 
 ## How to run
@@ -24,16 +24,36 @@ npm start        # http://localhost:3000   (stop with Ctrl + C)
 | `GET /api/shop` | 200, the shop |
 | _add one row for each of your routes_ | |
 
+GET /api/shop      200, returns shop information
+
+GET /api/menu.     200, returns all 9 menu items
+
+GET /api/menu?category=dessert.    200, returns only dessert items
+
+GET /api/menu/:id.      200, returns one menu item; 404 if not found
+
+POST /api/orders.       201, creates a new order; 400 if the input is invalid
+
+GET /api/orders.        200, returns all current orders
+
+DELETE /api/orders/:id. 204, deletes an order; 404 if not found
+
+Other /api routes.      404, returns an error message
+
 ## Screenshot
 
 _Order two items on your page and take a screenshot: save it as `screenshot.png` in lab04 and it shows here._
 
+
+
 ![My Kad Café order page](screenshot.png)
+
+
 
 ## What I learned today
 
-_Write 2–3 sentences in your own words: what is the difference between 400 and 404? Why are your orders gone after a restart?_
+I learned that HTTP status code 400 means the client sent invalid data, while 404 means the requested resource or route could not be found. I also learned that orders disappear after restarting the server because they are stored in an array in memory instead of a permanent database.
 
 ## AI-use statement
 
-_Did you use an AI tool in this lab? If yes, which one and for what. If no, write "No AI tools used."_
+I used ChatGPT (OpenAI) to help understand and I reviewed and tested my code while completing the lab.
