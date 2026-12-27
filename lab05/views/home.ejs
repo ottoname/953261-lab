@@ -3,15 +3,11 @@
 
 <!-- Task 1c: Home page -->
 
-<h1><%= title %> | Kad Café</h1>
-
+<h1><%= title %> | <%= shop.name %></h1>
 <p>
-  Find us at <%= shop.branch %>.
-  Open <%= shop.opens %>–<%= shop.closes %>.
+  Find us at <%= shop.branch %>. Open <%= shop.opens %>–<%= shop.closes %>.
 </p>
-
 <p class="notice"><%= shop.message %></p>
-
 <p><a href="/menu">See the menu →</a></p>
 
 <%- include("partials/footer") %>
