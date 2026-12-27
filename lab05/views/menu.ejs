@@ -14,7 +14,7 @@
     <% items.forEach(item => { %>
     <li class="card">
       <h2><a href="/menu/<%= item.id %>"><%= item.name %></a></h2>
-<%# if the item is available: the price. If not: Sold out %>
+
       <% if (item.available) { %>
         <p class="price"><%= item.price %> THB</p>
       <% } else { %>
@@ -23,5 +23,7 @@
     </li>
   <% }) %>
 </ul>
+
+
 
 <%- include("partials/footer") %>
