@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Name** | _your full name_ |
-| **Nickname** | _your nickname_ |
-| **Student ID** | _6xxxxxxxx_ |
+| **Name** | Nachon inthachan |
+| **Nickname** | toh |
+| **Student ID** | 692115012 |
 | **Section** | 701 |
 
 ## How to run
@@ -19,20 +19,23 @@ npm start        # http://localhost:3000   (stop with Ctrl + C)
 ## My pages
 
 | Address | Template | Data it gets |
-|---|---|---|
-| `/` | `home.ejs` | `title`, `shop` |
-| _add one row for each of your routes_ | | |
+
+|`/` | `home.ejs` | `title`, `shop` |
+| `/menu` | `menu.ejs` | `title`, `items` |
+| `/menu/:id` | `item.ejs` | `title`, `item` |
+| `/about` | `about.ejs` | `title`, `shop` |
+| Other addresses | `404.ejs` | `title` |
 
 ## Screenshot
 
 _Take a screenshot of your /menu page: save it as `screenshot.png` in lab05 and it shows here._
 
-![My Kad Café menu page](screenshot.png)
+![My Kad Café menu page](Screenshot 2569-12-27 at 20.41.17.png)
 
 ## What I learned today
 
-_Write 2–3 sentences in your own words: what is the difference between `<% %>`, `<%= %>` and `<%- %>`? Why do we use partials?_
+`<% %>` runs JavaScript, while `<%= %>` displays escaped text. `<%- %>` displays unescaped content, which is useful for including partials. Partials let us reuse code like headers and footers across pages.
 
 ## AI-use statement
 
-_Did you use an AI tool in this lab? If yes, which one and for what. If no, write "No AI tools used."_
+I used ChatGPT to help me understand the Lab 5 instructions, explain Express routes and EJS syntax, and troubleshoot coding errors. I reviewed the suggested code and tested my implementation myself.
